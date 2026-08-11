@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Navy / sidebar-ribbon-core surfaces */
+  --color-navy: #0c1626;
+  --color-navy2: #122036;
+  --color-navy3: #1b2c45;
+  --color-navline: #22344f;
+
+  /* Base surfaces */
+  --color-bg: #eef1f5;
+  --color-panel: #f7f9fb;
+  --color-card: #ffffff;
+  --color-line: #e2e7ee;
+  --color-line2: #eef1f5;
+
+  /* Text */
+  --color-ink: #141c29;
+  --color-ink2: #3a4759;
+  --color-mut: #6a7789;
+  --color-mut2: #95a1b2;
+
+  /* Status */
+  --color-green: #1f8a5b;
+  --color-greenbg: #e9f4ee;
+  --color-amber: #b7801a;
+  --color-amberbg: #f9f0dd;
+  --color-red: #bb392f;
+  --color-redbg: #f8e9e7;
+  --color-blue: #2a6aa6;
+  --color-bluebg: #e8f0f7;
+  --color-violet: #5b5aa8;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-size: 14px;
+  }
+  a {
+    color: var(--color-blue);
+    text-decoration: none;
+  }
+  a:hover {
+    color: #1d4f80;
+  }
+}
+
+@layer utilities {
+  .mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum";
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c9d2dd transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #eef1f5;
+    border-radius: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #c9d2dd;
+    border-radius: 8px;
+  }
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes rbflash {
+  0% {
+    background: rgba(109, 176, 236, 0.35);
+  }
+  100% {
+    background: transparent;
+  }
+}
+.animate-rbflash {
+  animation: rbflash 0.9s ease;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fadein {
+  animation: fadein 0.25s ease;
+}
+
+@keyframes pulseIn {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.animate-pulsein {
+  animation: pulseIn 0.5s ease;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 5px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid var(--slider-thumb-border, #fff);
+  background: var(--slider-thumb, var(--color-navy2));
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid var(--slider-thumb-border, #fff);
+  background: var(--slider-thumb, var(--color-navy2));
+}
+
+/* Accounts payable calendar */
+.payment-calendar .fc {
+  --fc-border-color: var(--color-line);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: #f4f6f8;
+  --fc-today-bg-color: #f7fbff;
+  font-size: 12px;
+}
+.payment-calendar .fc .fc-toolbar { margin: 0 0 12px; }
+.payment-calendar .fc .fc-toolbar-title {
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.payment-calendar .fc .fc-button {
+  border: 1px solid var(--color-line);
+  background: white;
+  box-shadow: none;
+  color: var(--color-ink2);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  text-transform: none;
+}
+.payment-calendar .fc .fc-button:hover,
+.payment-calendar .fc .fc-button:focus,
+.payment-calendar .fc .fc-button-primary:not(:disabled).fc-button-active {
+  background: var(--color-bluebg);
+  border-color: #b9cde0;
+  color: var(--color-blue);
+  box-shadow: none;
+}
+.payment-calendar .fc .fc-col-header-cell-cushion {
+  color: var(--color-mut);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 6px 0;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.payment-calendar .fc .fc-daygrid-day-number {
+  color: var(--color-mut2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 7px 8px;
+  text-decoration: none;
+}
+.payment-calendar .fc .fc-day-other .fc-daygrid-day-number { color: #b8c1cc; }
+.payment-calendar .fc .fc-daygrid-day-frame { min-height: 84px; }
+.payment-calendar .fc .fc-daygrid-event {
+  border: 0;
+  border-radius: 4px;
+  margin: 1px 4px;
+  padding: 2px 5px;
+}
+.payment-calendar .fc .payment-event--ap { background-color: #d4e5f4 !important; color: #103f6c !important; }
+.payment-calendar .fc .payment-event--tax { background-color: #e2e1f3 !important; color: #343276 !important; }
+.payment-calendar .fc .payment-event--discount { background-color: #d9eee3 !important; color: #0d5434 !important; }
+.payment-calendar .fc .payment-event--critical { background-color: #f4d9d6 !important; color: #7e1e19 !important; }
+.payment-calendar .fc .payment-event--bonus { background-color: #f7e8c9 !important; color: #875b0e !important; }
+.payment-calendar .fc .payment-event--ap .fc-event-main { color: #103f6c !important; }
+.payment-calendar .fc .payment-event--tax .fc-event-main { color: #343276 !important; }
+.payment-calendar .fc .payment-event--discount .fc-event-main { color: #0d5434 !important; }
+.payment-calendar .fc .payment-event--critical .fc-event-main { color: #7e1e19 !important; }
+.payment-calendar .fc .payment-event--bonus .fc-event-main { color: #875b0e !important; }
+.payment-calendar .fc .fc-event-title { font-size: 10px; font-weight: 700; }
+
+@media (max-width: 640px) {
+  .payment-calendar .fc .fc-toolbar { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .payment-calendar .fc .fc-daygrid-day-frame { min-height: 62px; }
+}
